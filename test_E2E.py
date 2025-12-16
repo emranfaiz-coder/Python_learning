@@ -17,19 +17,18 @@ class Test1:
         self.sp = ShoppingPage(self.driver)
         self.cp = Checkoutpage(self.driver)
 
-    def test_e2e(self):
-        username = "rahulshettyacademy"
-        password = "learning"
-        productnm = "Blackberry"
-        country = "ind"
 
-        self.lp.login(username, password)
+    @pytest.mark.parametrize("test_data",[{"username" : "rahulshettyacademy", "password" : "learning",
+                    "productnm" : "Blackberry", "country" : "ind"}])
+    def test_e2e(self,test_data):
 
-        self.sp.shop(productnm)
+        self.lp.login(test_data["username"], test_data["password"])
+
+        self.sp.shop(test_data["productnm"])
         self.sp.gotocart()
 
         self.cp.checkoutconfirm()
-        self.cp.enter_delivery_address(country)
+        self.cp.enter_delivery_address(test_data["country"])
         self.cp.validate_order()
         self.cp.getTitle()
 
